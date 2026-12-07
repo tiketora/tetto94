@@ -68,7 +68,17 @@
 //             <p>
 //               Se ci contatti tramite WhatsApp (+39 351 651 9363) o telefono, i dati che fornisci
 //               spontaneamente (nome, numero, contenuto del messaggio) vengono utilizzati esclusivamente
-//               per gestire la tua richiesta di preventivo o assistenza.
+//               per gestire la tua richiesta di preventivo o assistenza. Registriamo la richiesta
+//               (canale, citta, data e, se necessari, nome e recapito) per darle seguito.
+//             </p>
+//           </div>
+//           <div>
+//             <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-2">Notifiche di attivita recente</h3>
+//             <p>
+//               Sul sito possono comparire notifiche che mostrano, in forma anonima, la citta e il
+//               giorno di una richiesta reale o di un&apos;analisi del tetto completata. Non vengono mai
+//               mostrati nome, telefono, email o altri dati che ti identifichino. Le richieste ricevute
+//               per telefono, WhatsApp o email vengono mostrate solo se la persona ha dato il consenso.
 //             </p>
 //           </div>
 //         </div>
@@ -204,7 +214,8 @@
 //     content: (
 //       <p>
 //         I dati del modulo di contatto vengono conservati per il tempo strettamente necessario
-//         alla gestione della tua richiesta e, in caso di contratto di intervento, per il periodo
+//         alla gestione della tua richiesta (i contatti registrati nel nostro archivio vengono
+//         conservati per un massimo di 24 mesi) e, in caso di contratto di intervento, per il periodo
 //         richiesto dalla normativa fiscale italiana (10 anni). I dati di navigazione raccolti
 //         tramite Google Analytics vengono conservati per 26 mesi, come configurato nelle
 //         impostazioni di Google Analytics. I cookie di consenso vengono conservati nel browser
@@ -499,7 +510,7 @@ const sections = [
           {[
             {
               tipo: 'Cookie tecnici (necessari)',
-              desc: 'Necessari per il funzionamento del sito. Non richiedono consenso. Includono il cookie di preferenza del consenso cookie stesso (chiave: tetto94_cookie_consent).',
+              desc: 'Necessari per il funzionamento del sito. Non richiedono consenso. Includono il cookie di preferenza del consenso cookie stesso (chiave: t94_consent, conservata per 6 mesi). Puoi modificare le preferenze in qualsiasi momento da "Preferenze cookie" nel footer.',
               consenso: 'Non richiesto',
             },
             {
