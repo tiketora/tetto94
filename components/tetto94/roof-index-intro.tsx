@@ -12,7 +12,7 @@
 // } from 'framer-motion'
 // import { ShieldCheck, Camera, FileCheck2, ArrowDown, ArrowRight } from 'lucide-react'
 // import { trackCTAClick } from '@/lib/gtag'
-// import { BASE_ANALYZED_COUNT, ANALYSES_UPDATED_EVENT, getAnalyzedCount } from '@/lib/roof-index-stats'
+// import { ANALYSES_UPDATED_EVENT, getAnalyzedCount } from '@/lib/roof-index-stats'
 
 // /* ─────────────────────────────────────────────────────────────────────────
 //    Live "Tetti Analizzati" count — starts at the fixed baseline (so SSR and
@@ -21,12 +21,12 @@
 //    the page (see lib/roof-index-stats.ts).
 //    ───────────────────────────────────────────────────────────────────────── */
 // function useAnalyzedCount() {
-//   const [count, setCount] = useState(BASE_ANALYZED_COUNT)
+//   const [count, setCount] = useState<number | null>(null)
 
 //   useEffect(() => {
 //     let cancelled = false
 //     getAnalyzedCount().then((total) => {
-//       if (!cancelled) setCount(total)
+//       if (!cancelled && total !== null) setCount(total)
 //     })
 //     const handleUpdate = (e: Event) => {
 //       const detail = (e as CustomEvent<number>).detail
@@ -327,15 +327,19 @@
 //               Anni di Esperienza
 //             </span>
 //           </div>
-//           <div className="hidden h-10 w-px bg-[#161616]/10 sm:block" />
-//           <div className="flex flex-col items-center">
-//             <span className="font-display text-3xl text-[#161616] lg:text-4xl">
-//               <CountUp value={analyzedCount} suffix="+" />
-//             </span>
-//             <span className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#161616]/40">
-//               Tetti Analizzati
-//             </span>
-//           </div>
+//           {analyzedCount !== null && analyzedCount > 0 && (
+//             <>
+//               <div className="hidden h-10 w-px bg-[#161616]/10 sm:block" />
+//               <div className="flex flex-col items-center">
+//                 <span className="font-display text-3xl text-[#161616] lg:text-4xl">
+//                   <CountUp value={analyzedCount} />
+//                 </span>
+//                 <span className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#161616]/40">
+//                   Tetti Analizzati
+//                 </span>
+//               </div>
+//             </>
+//           )}
 //           <div className="hidden h-10 w-px bg-[#161616]/10 sm:block" />
 //           <div className="flex flex-col items-center">
 //             <span className="font-display text-3xl text-[#161616] lg:text-4xl">
@@ -725,19 +729,6 @@ export default function RoofIndexIntro({ targetId }: { targetId: string }) {
               Anni di Esperienza
             </span>
           </div>
-          {analyzedCount !== null && analyzedCount > 0 && (
-            <>
-              <div className="hidden h-10 w-px bg-[#161616]/10 sm:block" />
-              <div className="flex flex-col items-center">
-                <span className="font-display text-3xl text-[#161616] lg:text-4xl">
-                  <CountUp value={analyzedCount} />
-                </span>
-                <span className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#161616]/40">
-                  Tetti Analizzati
-                </span>
-              </div>
-            </>
-          )}
           <div className="hidden h-10 w-px bg-[#161616]/10 sm:block" />
           <div className="flex flex-col items-center">
             <span className="font-display text-3xl text-[#161616] lg:text-4xl">

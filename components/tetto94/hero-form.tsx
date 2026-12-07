@@ -28,14 +28,16 @@
 //  */
 // export default function HeroForm({
 //   defaultService = '',
+//   defaultCity = '',
 //   pageId = 'homepage_hero',
 // }: {
 //   defaultService?: string
+//   defaultCity?: string
 //   pageId?: string
 // } = {}) {
 //   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 //   const [errorMsg, setErrorMsg] = useState('')
-//   const [form, setForm] = useState<HeroFormData>({ ...EMPTY_FORM, servizio: defaultService })
+//   const [form, setForm] = useState<HeroFormData>({ ...EMPTY_FORM, servizio: defaultService, citta: defaultCity })
 //   const selectId = useId()
 
 //   const handleChange = (
@@ -228,9 +230,9 @@
 // }
 
 
-
 'use client'
 
+import { getGclid } from '@/lib/gclid'
 import { useId, useState } from 'react'
 import { Loader2, CheckCircle2, Phone, MessageCircle } from 'lucide-react'
 import { trackFormSubmit, trackPhoneClick, trackWhatsAppClick } from '@/lib/gtag'
@@ -291,6 +293,7 @@ export default function HeroForm({
           citta: form.citta,
           servizio: form.servizio,
           messaggio: form.messaggio.trim(),
+          gclid: getGclid(),
         }),
       })
       const json = await res.json()

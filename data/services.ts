@@ -29,8 +29,9 @@
 //   faqItems: { q: string; a: string }[]
 //   benefits: string[]
 //   steps: { title: string; desc: string }[]
-//   priceFrom: string               // current price "6.500€" — empty string = no price shown
+//   priceFrom: string               // current price "4.500–6.500€" — empty string = no price shown
 //   oldPrice?: string               // strikethrough price "9.500€" — optional
+//   priceNote?: string              // small line under the price, e.g. "50m² – 100m²" — optional
 //   checklistItems?: string[]       // package checklist — shown only when present
 //   prezziTable?: ServicePriceRow[] // "Quanto costa?" table shown on service page
 //   doveOperiamoIntro?: string      // Intro sentence for "Dove Operiamo" section
@@ -109,7 +110,7 @@
 //       },
 //       {
 //         q: 'Quanto costa il rifacimento del tetto?',
-//         a: "Il costo dipende da superficie, tipo di materiale e accessibilità. Offriamo pacchetti a partire da 6.500€. Preventivo gratuito entro 24 ore.",
+//         a: "Il costo dipende da superficie, tipo di materiale e accessibilità. Offriamo pacchetti da 4.500 a 6.500€ (50–100 m²). Preventivo gratuito entro 24 ore.",
 //       },
 //       {
 //         q: 'Serve il permesso edilizio per rifare il tetto?',
@@ -142,7 +143,9 @@
 //       { title: 'Rimozione e Smaltimento', desc: 'Rimozione della copertura esistente e smaltimento certificato.' },
 //       { title: 'Posa e Collaudo', desc: 'Installazione con materiali certificati e collaudo finale garantito.' },
 //     ],
-//     priceFrom: '6.500€',
+//     priceFrom: '4.500–6.500€',
+//     oldPrice: '9.500€',
+//     priceNote: '50m² – 100m²',
 
 //     checklistItems: [
 //       'Risanamento professionale',
@@ -838,6 +841,7 @@
 // }
 
 
+
 /**
  * Tetto94 — Services + Locations Data Layer
  * Single source of truth for all programmatic SEO pages.
@@ -983,9 +987,8 @@ export const SERVICES: ServiceConfig[] = [
       { title: 'Rimozione e Smaltimento', desc: 'Rimozione della copertura esistente e smaltimento certificato.' },
       { title: 'Posa e Collaudo', desc: 'Installazione con materiali certificati e collaudo finale garantito.' },
     ],
-    priceFrom: '4.500–6.500€',
-    oldPrice: '9.500€',
-    priceNote: '50m² – 100m²',
+    priceFrom: '6.500€',
+    priceNote: 'Ripasso del tetto 4.500-6.500 € (50-100 m²)',
 
     checklistItems: [
       'Risanamento professionale',

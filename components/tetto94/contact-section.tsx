@@ -15,7 +15,7 @@
 //   messaggio: string
 // }
 
-// export default function ContactSection() {
+// export default function ContactSection({ pageTitle }: { pageTitle?: string } = {}) {
 //   const ref = useRef(null)
 //   const inView = useInView(ref, { once: true, margin: '-8%' })
 //   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -73,7 +73,11 @@
 //           transition={{ duration: 0.65 }}
 //           className="text-center mb-12"
 //         >
-//           <span className="font-t94 text-[15px] font-semibold text-t94-red">Contattaci</span>
+//           {pageTitle ? (
+//             <h1 className="font-t94 text-[15px] font-semibold text-t94-red">{pageTitle}</h1>
+//           ) : (
+//             <span className="font-t94 text-[15px] font-semibold text-t94-red">Contattaci</span>
+//           )}
 //           <h2 className="mt-2 font-t94 text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.1] text-t94-dark text-balance">
 //             Il tuo tetto ci sta{' '}
 //             <span className="text-t94-red">a cuore</span>
@@ -253,7 +257,7 @@
 //             {[
 //               { icon: Phone, label: 'Telefono', value: '+39 351 651 9363', href: 'tel:+393516519363', track: true as const },
 //               { icon: Mail, label: 'Email', value: 'info@tetto94.it', href: 'mailto:info@tetto94.it', track: false },
-//               { icon: MapPin, label: 'Indirizzo', value: 'Via Benedetto Veruda, 30100 Venezia VE — Operiamo in tutto il Nord-Est Italia', href: 'https://maps.app.goo.gl/dzGd69uJaH4x34W9A', track: false },
+//               { icon: MapPin, label: 'Indirizzo', value: 'Via Benedetto Veruda, 30100 Venezia VE · Operiamo in tutto il Nord-Est Italia', href: 'https://maps.app.goo.gl/dzGd69uJaH4x34W9A', track: false },
 //               { icon: Clock, label: 'Orari', value: 'Lun – Sab: 8:00 – 21:00', href: undefined, track: false },
 //             ].map((item) => {
 //               const Icon = item.icon
@@ -309,6 +313,7 @@
 
 'use client'
 
+import { getGclid } from '@/lib/gclid'
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, CheckCircle2, Loader2 } from 'lucide-react'
@@ -352,7 +357,7 @@ export default function ContactSection({ pageTitle }: { pageTitle?: string } = {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, gclid: getGclid() }),
       })
       const json = await res.json()
       if (!res.ok) {

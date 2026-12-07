@@ -44,7 +44,7 @@
 // const USP_BULLETS = [
 //   'Lavoriamo senza ponteggi',
 //   'Ispezione con drone gratuita',
-//   'Meno dispersione di calore, fino al 30-40%',
+//   'Meno dispersione di calore, bollette più leggere',
 // ]
 
 // const STATS = [
@@ -55,7 +55,7 @@
 // const NO_SCAFFOLDING_BULLETS = [
 //   'Nessun permesso comunale necessario: interveniamo subito',
 //   'Zero rischio cantiere: tecniche avanzate e certificate',
-//   "Risparmio fino all'80% sui costi di ponteggio",
+//   'Nessun costo di ponteggio da pagare',
 // ]
 
 // const METHOD_CARDS = [
@@ -189,7 +189,7 @@
 //             <div className="flex flex-col gap-4">
 //               <LPFormCard
 //                 title={`Sopralluogo gratuito in ${config.region}`}
-//                 subtitle="Compila il modulo, ti richiamiamo entro 24 ore."
+//                 subtitle="Compila il modulo: ti richiamiamo entro 24 ore."
 //                 badge={
 //                   <span className="hidden shrink-0 items-center gap-2 rounded-full bg-t94-dark px-4 py-2 font-t94 text-[15px] font-semibold text-white sm:inline-flex">
 //                     <Clock className="size-4 text-white" aria-hidden="true" />
@@ -332,7 +332,7 @@
 //                 aiutiamo a capire quale agevolazione si applica al tuo caso e prepariamo la documentazione.
 //               </p>
 //             </div>
-//           </div>coibentazione-hero.jpeg
+//           </div>
 //         </section>
 
 //         {/* Stats */}
@@ -431,6 +431,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, animate } from 'framer-motion'
 import Image from 'next/image'
+import { LPCtaButton, LPGuaranteeBlock, LPPriceNote, LPTaxBlock } from '@/components/tetto94/lp/lp-blocks'
 import {
   Phone,
   CheckCircle2,
@@ -598,6 +599,8 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
                 ))}
               </ul>
 
+              <LPCtaButton formId="lp-form-top" source="lp_hero" className="w-full sm:w-auto sm:self-start" />
+
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-t94-border pt-5">
                 <div className="flex items-center gap-2">
                   <LPStars value={Math.round(google?.rating ?? 5)} />
@@ -702,7 +705,7 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
             <div className="relative order-2 lg:order-1">
               <div className="overflow-hidden rounded-[14px] border border-t94-border">
                 <Image
-                  src="/images/coibentazione-hero.jpeg"
+                  src="/images/coibentazione-hero.png"
                   alt={`Posa di isolamento termico sul tetto in ${config.region} — Tetto94`}
                   width={720}
                   height={540}
@@ -726,7 +729,7 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
                 <LPEyebrow>Il nostro vantaggio</LPEyebrow>
                 <T94Heading id="lp-no-scaffolding-title">Lavoriamo senza ponteggi.</T94Heading>
                 <p className="t94-lead max-w-[34rem]">
-                  In {config.region} coibentiamo tetti e sottotetti da 30 anni senza ponteggi. Tecniche avanzate,
+                  In {config.region} coibentiamo tetti e sottotetti dal 1994, senza ponteggi. Tecniche avanzate,
                   attrezzature certificate e zero compromessi sulla sicurezza.
                 </p>
               </div>
@@ -799,7 +802,14 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
           <div className="mt-6 flex justify-center">
             <LPReadAllLink google={google} />
           </div>
+          <div className="mt-8 flex justify-center">
+            <LPCtaButton formId="lp-form-bottom" source="lp_footer" className="w-full sm:w-auto" />
+          </div>
         </T94Section>
+
+        <LPGuaranteeBlock />
+
+        <LPTaxBlock />
 
         {/* Price anchor + final form */}
         <T94Section tone="grey" labelledBy="lp-price-title">
@@ -826,9 +836,7 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
                 </ul>
               </div>
 
-              <p className="t94-small">
-                Il preventivo definitivo viene fornito dopo il sopralluogo gratuito con drone. Nessun costo nascosto.
-              </p>
+              <LPPriceNote />
             </div>
 
             <LPFormCard

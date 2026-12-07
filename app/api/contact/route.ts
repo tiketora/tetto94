@@ -1,6 +1,8 @@
-// import { NextResponse } from 'next/server'
+// import { after, NextResponse } from 'next/server'
 // import { Resend } from 'resend'
 // import { z } from 'zod'
+// import { db } from '@/lib/db'
+// import { contactLog } from '@/lib/db/schema'
 // import { buildContactEmailHtml, buildContactEmailText } from '@/lib/email-template'
 
 // /* Lazily construct the Resend client on first request rather than at module
@@ -66,6 +68,26 @@
 //       )
 //     }
 
+//     // Persist after the response so a slow/unavailable DB can never delay or
+//     // fail a request whose email was already delivered. showPublic stays
+//     // false: only an admin can opt a contact into the public social proof.
+//     after(async () => {
+//       try {
+//         await db.insert(contactLog).values({
+//           channel: 'form',
+//           status: 'nuovo',
+//           citta: data.citta || null,
+//           servizio: data.servizio || null,
+//           contactName: fullName.trim(),
+//           contactValue: data.telefono,
+//           notes: data.messaggio || null,
+//           showPublic: false,
+//         })
+//       } catch (dbErr) {
+//         console.error('[contact] Failed to log contact:', dbErr)
+//       }
+//     })
+
 //     return NextResponse.json({ success: true })
 //   } catch (err) {
 //     console.error('[contact] Unexpected error:', err)
@@ -105,6 +127,9 @@ const contactSchema = z.object({
   citta:     z.string().max(120).optional().default(''),
   servizio:  z.string().max(120).optional().default(''),
   messaggio: z.string().max(2000).optional().default(''),
+  bisogno:   z.string().max(60).optional().default(''),
+  provincia: z.string().max(60).optional().default(''),
+  gclid:     z.string().max(300).optional().default(''),
 })
 
 export async function POST(req: Request) {
@@ -148,8 +173,7 @@ export async function POST(req: Request) {
     }
 
     // Persist after the response so a slow/unavailable DB can never delay or
-    // fail a request whose email was already delivered. showPublic stays
-    // false: only an admin can opt a contact into the public social proof.
+    // fail a request whose email was already delivered.
     after(async () => {
       try {
         await db.insert(contactLog).values({
@@ -159,8 +183,15 @@ export async function POST(req: Request) {
           servizio: data.servizio || null,
           contactName: fullName.trim(),
           contactValue: data.telefono,
-          notes: data.messaggio || null,
-          showPublic: false,
+          notes:
+            [
+              data.bisogno && `Bisogno: ${data.bisogno}`,
+              data.provincia && `Provincia: ${data.provincia}`,
+              data.gclid && `GCLID: ${data.gclid}`,
+              data.messaggio,
+            ]
+              .filter(Boolean)
+              .join(' | ') || null,
         })
       } catch (dbErr) {
         console.error('[contact] Failed to log contact:', dbErr)

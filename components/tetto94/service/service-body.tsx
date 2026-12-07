@@ -378,6 +378,7 @@
 //                 <span className="font-t94 text-[22px] text-t94-text-secondary line-through">{service.oldPrice}</span>
 //               ) : null}
 //             </div>
+//             {service.priceNote ? <p className="t94-small -mt-3">{service.priceNote}</p> : null}
 //             <p className="t94-small border-t border-t94-border pt-5">
 //               Ispezione drone gratuita · Preventivo entro 24 ore · {guaranteeShort(service.slug)}
 //             </p>
@@ -688,6 +689,7 @@
 //     </>
 //   )
 // }
+
 
 
 import { Fragment, type ReactNode } from 'react'
@@ -1064,13 +1066,20 @@ export function PackageSection({ service, tone }: SectionProps) {
         {service.priceFrom ? (
           <div className="flex flex-col gap-5 rounded-[14px] border border-t94-border bg-white p-6 shadow-[0_20px_50px_-28px_rgba(27,27,27,0.25)] md:p-8 lg:sticky lg:top-32">
             <p className="t94-body font-semibold text-t94-dark">Con Tetto94 puoi avere tutto questo a partire da:</p>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="font-t94 text-[56px] font-bold leading-none text-t94-red">{service.priceFrom}</span>
-              {service.oldPrice ? (
-                <span className="font-t94 text-[22px] text-t94-text-secondary line-through">{service.oldPrice}</span>
-              ) : null}
-            </div>
-            {service.priceNote ? <p className="t94-small -mt-3">{service.priceNote}</p> : null}
+            {service.priceNote?.startsWith('Ripasso') ? (
+              <div className="flex flex-col gap-2">
+                <p className="font-t94 text-[28px] font-bold leading-tight text-t94-red">Ripasso del tetto: 4.500-6.500 €</p>
+                <p className="t94-small">per tetti da 50 a 100 m²</p>
+                <p className="font-t94 text-[28px] font-bold leading-tight text-t94-red">Rifacimento completo: da 6.500 €</p>
+              </div>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="font-t94 text-[56px] font-bold leading-none text-t94-red">{service.priceFrom}</span>
+                </div>
+                {service.priceNote ? <p className="t94-small -mt-3">{service.priceNote}</p> : null}
+              </>
+            )}
             <p className="t94-small border-t border-t94-border pt-5">
               Ispezione drone gratuita · Preventivo entro 24 ore · {guaranteeShort(service.slug)}
             </p>

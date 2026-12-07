@@ -39,9 +39,9 @@
 // ]
 
 // const NO_SCAFFOLDING_BULLETS = [
-//   'Nessun permesso comunale necessario — interveniamo subito',
-//   'Zero rischio cantiere — tecniche avanzate e certificate',
-//   "Risparmio fino all'80% sui costi di ponteggio",
+//   'Nessun ponteggio da autorizzare: si parte prima',
+//   'Lavoro su fune con linea vita provvisoria',
+//   'Nessun costo di ponteggio da pagare',
 // ]
 
 // const PRICE_FACTS = [
@@ -115,7 +115,7 @@
 
 //             <LPFormCard
 //               title={`Sopralluogo gratuito in ${config.region}`}
-//               subtitle="Compila il modulo — ti richiamiamo entro 24 ore."
+//               subtitle="Compila il modulo: ti richiamiamo entro 24 ore."
 //             >
 //               <LPForm region={config.region} formId="lp-form-top" pageId={config.pageId} bare />
 //             </LPFormCard>
@@ -150,9 +150,6 @@
 //           <div className="mx-auto mb-10 flex max-w-[40rem] flex-col items-center gap-3 text-center">
 //             <LPEyebrow>I nostri lavori</LPEyebrow>
 //             <T94Heading id="lp-before-after-title">Prima e dopo</T94Heading>
-//             <p className="t94-lead">
-//               Ogni intervento eseguito in {config.region} è documentato con foto professionali prima e dopo i lavori.
-//             </p>
 //           </div>
 
 //           <div className="overflow-hidden rounded-[14px] border border-t94-border">
@@ -256,7 +253,6 @@
 //                 <p className="t94-small font-semibold">Interventi a partire da</p>
 //                 <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
 //                   <span className="font-t94 text-[56px] font-bold leading-none text-t94-red">€ 1.100</span>
-//                   <span className="font-t94 text-[20px] text-t94-text-secondary line-through">€ 1.600</span>
 //                 </div>
 //                 <ul className="mt-6 flex flex-col gap-3 border-t border-t94-border pt-5">
 //                   {PRICE_FACTS.map(({ icon: Icon, text }) => (
@@ -293,7 +289,13 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { Phone, CheckCircle2, Shield, Clock, Award } from 'lucide-react'
+import { Phone, CheckCircle2, Shield, Clock, Award, Wrench } from 'lucide-react'
+import {
+  LPCtaButton,
+  LPGuaranteeBlock,
+  LPPriceNote,
+  LPTaxBlock,
+} from '@/components/tetto94/lp/lp-blocks'
 import LPForm from '@/components/tetto94/lp-form'
 import BeforeAfterSlider from '@/components/tetto94/before-after-slider'
 import WhatsAppButton from '@/components/tetto94/whatsapp-button'
@@ -337,6 +339,7 @@ const NO_SCAFFOLDING_BULLETS = [
 ]
 
 const PRICE_FACTS = [
+  { icon: Wrench, text: 'Riparazioni: risparmi fino al 70%' },
   { icon: Shield, text: 'Garanzia scritta 10 anni' },
   { icon: Award, text: 'Materiali certificati CE' },
   { icon: Clock, text: 'Preventivo entro 24 ore' },
@@ -382,8 +385,6 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
 
               <p className="t94-lead max-w-[34rem]">{config.subheadline}</p>
 
-              {heroVisual && <div className="-my-1 md:my-0">{heroVisual}</div>}
-
               <ul className="flex flex-col gap-3">
                 {USP_BULLETS.map((usp) => (
                   <li key={usp} className="t94-body flex items-center gap-3 font-medium text-t94-dark">
@@ -394,6 +395,10 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
                   </li>
                 ))}
               </ul>
+
+              <LPCtaButton formId="lp-form-top" source="lp_hero" className="w-full sm:w-auto sm:self-start" />
+
+              {heroVisual && <div className="-my-1 md:my-0">{heroVisual}</div>}
 
               <a
                 href={LP_PHONE_TEL}
@@ -484,6 +489,9 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
 
             <LPScaffoldingVisual />
           </div>
+          <div className="mt-10 flex justify-center">
+            <LPCtaButton formId="lp-form-bottom" source="lp_footer" className="w-full sm:w-auto" />
+          </div>
         </T94Section>
 
         {/* Reviews */}
@@ -499,6 +507,9 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
           <div className="mt-6 flex justify-center">
             <LPReadAllLink google={google} />
           </div>
+          <div className="mt-8 flex justify-center">
+            <LPCtaButton formId="lp-form-bottom" source="lp_footer" className="w-full sm:w-auto" />
+          </div>
 
           <div className="mt-14 flex flex-col gap-6 border-t border-t94-border pt-12">
             <div className="flex flex-col gap-2">
@@ -511,6 +522,8 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
           </div>
         </T94Section>
 
+        <LPGuaranteeBlock />
+
         {/* What is included + FAQ */}
         <T94Section tone="grey" labelledBy="lp-faq-title">
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
@@ -520,6 +533,7 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
                 <T94Heading id="lp-included-title">Cosa comprende il nostro intervento</T94Heading>
               </div>
               <LPIncludedList />
+              <LPCtaButton formId="lp-form-bottom" source="lp_footer" className="w-full sm:w-auto sm:self-start" />
             </div>
 
             <div className="flex flex-col gap-6">
@@ -532,8 +546,10 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
           </div>
         </T94Section>
 
+        <LPTaxBlock />
+
         {/* Price anchor + final form */}
-        <T94Section labelledBy="lp-price-title">
+        <T94Section tone="grey" labelledBy="lp-price-title">
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-3">
@@ -556,9 +572,7 @@ export default function LandingPageTemplate({ config, google = null, heroVisual 
                 </ul>
               </div>
 
-              <p className="t94-small">
-                Il preventivo definitivo viene fornito dopo il sopralluogo gratuito con drone. Nessun costo nascosto.
-              </p>
+              <LPPriceNote />
             </div>
 
             <LPFormCard
