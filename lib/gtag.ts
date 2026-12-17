@@ -162,6 +162,7 @@
 //     | 'lp_hero' | 'lp_header' | 'lp_mobile_sticky' | 'lp_footer' | 'lp_success'
 //     | 'roof_index_intro_hero' | 'roof_index_intro_steps' | 'roof_index_intro_sticky'
 //     | 'mappa_rischio' | 'mappa_rischio_footer' | 'quiz_result_map_link'
+//     | 'home_risk_map' | 'home_risk_map_full'
 //     | 'roof_index_contact_submit'
 //     | `navbar_city_${string}`
 //     | `navbar_city_cta_${string}`
@@ -196,6 +197,8 @@
 // export function reportConversion(url?: string): void {
 //   trackCTAClick('hero_desktop', url)
 // }
+
+
 /**
  * Tetto94 — Google Analytics 4 + Google Ads Tracking
  *
@@ -331,7 +334,7 @@ export function trackPhoneClick(source: 'navbar' | 'contact_section' | 'lp_heade
  *   GA4  → click (outbound = true, link_url = wa.me/...)
  *   Ads  → whatsapp_click conversion
  */
-export function trackWhatsAppClick(source: 'floating_button' | 'contact_section'): void {
+export function trackWhatsAppClick(source: 'floating_button' | 'contact_section' | 'lp_mobile_sticky'): void {
   sendGA4Event('click', {
     outbound:    true,
     link_url:    'https://wa.me/393516519363',

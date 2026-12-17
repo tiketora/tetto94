@@ -3,6 +3,7 @@
 // import { useEffect, useRef, useState } from 'react'
 // import { useInView, animate } from 'framer-motion'
 // import Image from 'next/image'
+// import { LPCtaButton, LPGuaranteeBlock, LPPriceNote, LPTaxBlock } from '@/components/tetto94/lp/lp-blocks'
 // import {
 //   Phone,
 //   CheckCircle2,
@@ -170,6 +171,8 @@
 //                 ))}
 //               </ul>
 
+//               <LPCtaButton formId="lp-form-top" source="lp_hero" className="w-full sm:w-auto sm:self-start" />
+
 //               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-t94-border pt-5">
 //                 <div className="flex items-center gap-2">
 //                   <LPStars value={Math.round(google?.rating ?? 5)} />
@@ -274,7 +277,7 @@
 //             <div className="relative order-2 lg:order-1">
 //               <div className="overflow-hidden rounded-[14px] border border-t94-border">
 //                 <Image
-//                   src="/images/coibentazione-hero.jpeg"
+//                   src="/images/coibentazione-hero.png"
 //                   alt={`Posa di isolamento termico sul tetto in ${config.region} — Tetto94`}
 //                   width={720}
 //                   height={540}
@@ -298,7 +301,7 @@
 //                 <LPEyebrow>Il nostro vantaggio</LPEyebrow>
 //                 <T94Heading id="lp-no-scaffolding-title">Lavoriamo senza ponteggi.</T94Heading>
 //                 <p className="t94-lead max-w-[34rem]">
-//                   In {config.region} coibentiamo tetti e sottotetti da 30 anni senza ponteggi. Tecniche avanzate,
+//                   In {config.region} coibentiamo tetti e sottotetti dal 1994, senza ponteggi. Tecniche avanzate,
 //                   attrezzature certificate e zero compromessi sulla sicurezza.
 //                 </p>
 //               </div>
@@ -371,7 +374,14 @@
 //           <div className="mt-6 flex justify-center">
 //             <LPReadAllLink google={google} />
 //           </div>
+//           <div className="mt-8 flex justify-center">
+//             <LPCtaButton formId="lp-form-bottom" source="lp_footer" className="w-full sm:w-auto" />
+//           </div>
 //         </T94Section>
+
+//         <LPGuaranteeBlock />
+
+//         <LPTaxBlock />
 
 //         {/* Price anchor + final form */}
 //         <T94Section tone="grey" labelledBy="lp-price-title">
@@ -398,9 +408,7 @@
 //                 </ul>
 //               </div>
 
-//               <p className="t94-small">
-//                 Il preventivo definitivo viene fornito dopo il sopralluogo gratuito con drone. Nessun costo nascosto.
-//               </p>
+//               <LPPriceNote />
 //             </div>
 
 //             <LPFormCard
@@ -567,7 +575,7 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
 
   return (
     <div className="t94-type min-h-screen bg-white">
-      <LPStickyCallBar label={`Chiama ora · ${LP_PHONE}`} />
+      <LPStickyCallBar />
       <LPHeader mobileLabel="Chiama ora" />
 
       <main>
@@ -705,7 +713,7 @@ export default function InsulationLandingPageTemplate({ config, google = null }:
             <div className="relative order-2 lg:order-1">
               <div className="overflow-hidden rounded-[14px] border border-t94-border">
                 <Image
-                  src="/images/coibentazione-hero.png"
+                  src="/images/coibentazione-hero.jpeg"
                   alt={`Posa di isolamento termico sul tetto in ${config.region} — Tetto94`}
                   width={720}
                   height={540}
