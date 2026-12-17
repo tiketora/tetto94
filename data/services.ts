@@ -1329,6 +1329,7 @@ export const SERVICES: ServiceConfig[] = [
       "Un tetto non isolato è la prima causa di dispersione del calore di una casa: d'inverno il riscaldamento lavora il doppio, d'estate le stanze sotto la copertura diventano invivibili. Tetto94 realizza interventi di coibentazione su tetti e sottotetti in tutto il Nord-Est Italia: pannelli isolanti, insufflaggio e tetti ventilati, sempre con materiali certificati CE e garanzia scritta 10 anni. Il sopralluogo con drone è gratuito e lavoriamo senza ponteggi, con tecniche di accesso su fune certificate: meno costi e nessuna attesa per le autorizzazioni comunali.",
     icon: 'Thermometer',
     image: '/images/service-coibentazione.png',
+    
     heroKeyword: 'COIBENTAZIONE',
     ctaHeading: { white: 'PRONTO A ISOLARE', red: 'IL TUO TETTO?' },
     extraSections: [
